@@ -48,7 +48,9 @@ button:focus-visible,input:focus-visible{outline:.25em dashed var(--teal);outlin
 #actions{left:76em;top:22em;width:50em;height:40em}#actions.wait{pointer-events:none}#actions.wait button{opacity:.45}#actions button{transition:opacity .2s;left:0;height:7.4em;width:46em;text-align:left}
 #actions button:not(#cont)::after{content:"";position:absolute;left:8em;bottom:.4em;width:0;height:.3em;border-radius:1em;background:var(--teal);transition:width .22s}#actions button:not(#cont):hover::after,#actions button:not(#cont):focus-visible::after{width:20em}
 #actions .icon{position:absolute;left:0;top:.7em;width:6em;height:6em}#score{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-.tuning #book,.tuning #entry,.tuning .corner{display:none}.tuning #menu.pause{background:rgba(31,13,46,.18)}
+@supports(interactivity:inert){#menu[hidden],#comfort[hidden],#brief[hidden],#hud[hidden],.cue[hidden]{display:block!important}#menu:not(.pause) #book{display:block}
+#menu[hidden],#comfort[hidden],#brief[hidden],#hud[hidden],.cue[hidden],#menu:not(.pause) #book{transition:none;opacity:.003;pointer-events:none;interactivity:inert}#menu,#comfort,#brief,#book,#hud,.cue{will-change:opacity}#brief[hidden] #ticket,.cue[hidden],#menu[hidden] #book,#menu:not(.pause) #book{animation:none}}
+#comfort:focus{outline:none}.tuning #book,.tuning #entry,.tuning .corner{display:none}.tuning #menu.pause{background:rgba(31,13,46,.18)}
 #comfort{position:absolute;left:50%;top:50%;width:76em;height:84em;margin:-42em 0 0 -38em;font-size:calc(var(--k)*10);padding:5.4em 7em}#comfort>*{position:relative}#comfort>.sheet{position:absolute;left:0;top:0}
 #comfort h2{margin:0 0 2.4em;font-size:1em}#comfort .row{display:grid;grid-template-columns:23em 1fr 9.6em;align-items:center;gap:1.6em;height:7.2em}#comfort .row>label,#comfort .row>span,#comfort output{font-size:2.3em;font-weight:bold}#comfort .row>label,#comfort .row>span{width:10.2em}#comfort output{text-align:right;color:var(--teal)}
 #comfort input{width:100%;height:3em;margin:0;accent-color:var(--ink);cursor:pointer}#comfort .row button{grid-column:3;font-size:2.2em;font-weight:bold;height:2.1em;border:.11em solid var(--ink);border-radius:.4em .7em .5em .6em}#comfort button[aria-pressed=true]{background:var(--wax)}
@@ -68,8 +70,8 @@ body.still *{animation:none!important;transition:none!important}#comfort small{d
 <div class="corner"><button id="mute"></button><button id="tune" aria-label="Settings"></button></div>
 <div id="book" class="p" role="dialog" aria-label="Paused"><div id="album"></div><div id="tally"></div><div id="score"></div>
 <div id="actions"><button id="cont" class="cta" aria-label="Continue"></button><button id="set2" aria-label="Settings"></button><button id="hall" aria-label="Main Hall"></button><button id="restart" aria-label="Restart"></button><button id="quit" aria-label="Main Menu"></button></div></div>
-<div id="comfort" hidden role="dialog" aria-label="Settings"><h2 id="setHead"></h2>
-<div class="row"><label for="c_mouse">Mouse sensitivity</label><input id="c_mouse" type="range" min="40" max="320" step="5"><output id="v_mouse"></output></div>
+<div id="comfort" tabindex="-1" hidden role="dialog" aria-label="Settings"><h2 id="setHead"></h2>
+<div class="row"><label for="c_mouse">Mouse sensitivity</label><input id="c_mouse" type="range" min="20" max="400" step="5"><output id="v_mouse"></output></div>
 <div class="row"><label for="c_speed">Movement speed</label><input id="c_speed" type="range" min="0.8" max="2.5" step="0.1"><output id="v_speed"></output></div>
 <div class="row"><label for="c_fov">Field of view</label><input id="c_fov" type="range" min="50" max="75" step="1"><output id="v_fov"></output></div>
 <div class="row"><span>Center dot</span><button id="dot" aria-label="Center dot"></button></div>
@@ -306,8 +308,8 @@ let cast,air,airLoc={},airCount=0,time=0;
 // ---- V5: goc nhin de chiu. Moi thong so nguoi choi chinh duoc nam o day, luu trong may nguoi choi. mouse la rad moi pixel, speed m/s, fov la goc doc tinh bang do
 // giu do mo ong kinh thi tien lui goc may de khung hinh khong doi
 const dolly=(S,far)=>{if(!comfort.still)return S.e.slice();const m=far*(1-(S.lens??FILM)/lensOf(comfort.fov)),c=Math.cos(S.pitch);return [S.e[0]+Math.sin(S.yaw)*c*m,S.e[1]+Math.sin(S.pitch)*m,S.e[2]+Math.cos(S.yaw)*c*m]};
-const EASY={mouse:.00103,speed:1.3,fov:58,dot:true,calm:true,still:matchMedia('(prefers-reduced-motion:reduce)').matches},LIMIT={mouse:[.000412,.0033],speed:[.8,2.5],fov:[50,75]},comfort={...EASY};
-try{const s=JSON.parse(localStorage.getItem('meow-comfort')||'{}');for(const k in EASY){const v=s[k];if(typeof v!==typeof EASY[k])continue;if(!LIMIT[k])comfort[k]=v;else if(v>=LIMIT[k][0]&&v<=LIMIT[k][1])comfort[k]=v}}catch{}
+const EASY={mouse:.0003,speed:1.3,fov:58,dot:true,calm:true,still:matchMedia('(prefers-reduced-motion:reduce)').matches},LIMIT={mouse:[.0000599,.001201],speed:[.8,2.5],fov:[50,75]},comfort={...EASY};
+try{const s=JSON.parse(localStorage.getItem('meow-comfort')||'{}');if(s.look!==2)delete s.mouse;for(const k in EASY){const v=s[k];if(typeof v!==typeof EASY[k])continue;if(!LIMIT[k])comfort[k]=v;else if(v>=LIMIT[k][0]&&v<=LIMIT[k][1])comfort[k]=v}}catch{}
 let calm=comfort.calm||comfort.still,near_k=0;const lensOf=deg=>Math.tan(deg*Math.PI/360),FILM=lensOf(62),FOCUS=.741;   // canh bay va canh ket duoc dung o goc 62 do; giu chuot phai thi nhin gan lai
 function tangent(){const base=lensOf(comfort.fov);if(!film)return base*(1+(FOCUS-1)*near_k);if(comfort.still)return base;if(film.end)return film.lens??FILM;const start=film.startLens??base;if(film.calm)return film.lens??start;return start+(FILM-start)*ease(clamp(film.t/1.1))}
 let film=null,veil=0;
@@ -421,7 +423,8 @@ let snd=null,actx=null,muted=false,walked=0;try{muted=localStorage.getItem('meow
 function hear(p,r){const e=film?film.e:[pos[0],height+EYE,pos[2]],yaw_=film?film.yaw:yaw,d=sub(p,e),L=Math.hypot(...d);return [r/(r+Math.max(0,L-r*.4)*1.25),Math.max(-.8,Math.min(.8,(d[0]*Math.cos(yaw_)-d[2]*Math.sin(yaw_))/Math.max(L,1.2)*.8))]}
 let here=true;
 function loud(){snd?.level(!muted&&here?1.8:0,undefined,.05)}
-function sing(){try{if(!actx){actx=new (window.AudioContext||window.webkitAudioContext)();snd=Sound(actx)}if(actx.state!=='running')actx.resume()}catch{actx=snd=null}loud()}
+let band=null;function tuneUp(){try{const a=new (window.AudioContext||window.webkitAudioContext)();band=[a,Sound(a)];if(a.state==='running')a.suspend()}catch{band=null}}
+function sing(){try{if(!actx){if(!band)tuneUp();[actx,snd]=band;actx.resume()}if(actx.state!=='running')actx.resume()}catch{actx=snd=null}loud()}
 function away(gone){here=!gone;loud()}
 // tieng tho co nhip rieng: khi tam dung van tho tiep, choi lai thi nhich dan ve khop voi long nguc
 function purr_(dt,sync){const s=breath.s??breath.f,d=sync?(breath.f-s+1.5)%1-.5:0;breath.s=(s+dt/breath.T*(1+Math.max(-.25,Math.min(.25,d*4)))+1)%1;if(!snd)return;const [g,p]=hear([-1.6,1.7,-2.6],5);snd.breathe(breath.s,g,p,clamp(1-(time-alive.popped-.5)/5)*(time>alive.popped+.3?1:0))}
@@ -908,9 +911,9 @@ function tune(k,v,save=true){
  if(k)comfort[k]=v;calm=comfort.calm||comfort.still;document.body.classList.toggle('still',comfort.still);frame_=lensOf(comfort.fov);dirty=true;
  for(const [id,text] of [['mouse',Math.round(comfort.mouse/EASY.mouse*100)+'%'],['speed',comfort.speed.toFixed(1)+' m/s'],['fov',comfort.fov+'°']]){$('c_'+id).value=id==='mouse'?Math.round(comfort.mouse/EASY.mouse*100):comfort[id];$('v_'+id).textContent=text}
  for(const id of ['dot','calm','still']){$(id).textContent=comfort[id]?'On':'Off';$(id).setAttribute('aria-pressed',comfort[id])}
- if(save)try{localStorage.setItem('meow-comfort',JSON.stringify(comfort))}catch{}
+ if(save)try{localStorage.setItem('meow-comfort',JSON.stringify({...comfort,look:2}))}catch{}
 }
-const setCalm=c=>tune('calm',c),panel=on=>{document.body.classList.toggle('tuning',on);$('comfort').hidden=!on;if(on)$('c_mouse').focus({preventScroll:true})};
+const setCalm=c=>tune('calm',c),panel=on=>{document.body.classList.toggle('tuning',on);$('comfort').hidden=!on;if(on)$('comfort').focus({preventScroll:true})};
 function look(dt){
  const eye=[pos[0],lens(),pos[2]];let i=match(eye,yaw,pitch,zoom,innerWidth/innerHeight);
  {const w=(Math.hypot(turnTo(was_[0],yaw),pitch-was_[1])+.9*Math.hypot(pos[0]-was_[2],pos[2]-was_[3]))/Math.max(dt,.004);was_=[yaw,pitch,pos[0],pos[2]];spin_+=(Math.min(w,9)-spin_)*(1-Math.exp(-dt*22));if(i>=0&&spin_>(i===ready?1.9:.75))i=i===ready?-1:-2}   // lia nhanh qua diem ngam thi khong nhan
@@ -1055,7 +1058,7 @@ g('<path '+C+' d="M60 112H290V124H60ZM60 172H290V184H60ZM60 226H290V237H60ZM60 1
 g('<path fill="#5b8fd0" fill-opacity=".28" d="M40 122Q120 20 280 14Q440 20 520 122Q280 78 40 122Z"/><path '+N+' d="M130 94Q170 40 220 18M280 88V14M430 94Q390 40 340 18M78 72Q280 24 482 72"/>'+lan(60,500,158)+'<path '+Y+' d="M40 150H64V237H40ZM496 150H520V237H496Z"/><circle '+Y+' cx="52" cy="138" r="13"/><circle '+Y+' cx="508" cy="138" r="13"/>'+san),
 '<g transform="translate(96 -8) scale(1.5)">'+SLEEP+'</g>'+g(lan(30,530,176)+'<path '+Y+' d="M14 168H34V237H14ZM526 168H546V237H526Z"/><circle '+Y+' cx="24" cy="157" r="12"/><circle '+Y+' cx="536" cy="157" r="12"/>'+san)]})();
 function askHint(i){hint_=hint_===i?-1:i;const n=count();$('place').innerHTML=hint_<0||i===FINAL&&n<FINAL?FACADE:PLACE[i];$('tip').innerHTML='<span>'+(hint_<0?n<pz.length?'Stuck? Pick a missing dream for a small hint.':'Every dream is home.':i===FINAL&&n<FINAL?'This one waits until the other seven are found.':HINT[i])+'</span>';for(const b of $('album').querySelectorAll('button'))b.setAttribute('aria-expanded',+b.dataset.i===hint_)}
-function bookLook(){const n=count();$('tally').innerHTML=wordAt(n+'/8',756+wide('Dreams',66)+30,92,66,TEAL);
+let book_='';function bookLook(){const n=count(),k=found.join();if(k===book_){hint_=-1;askHint(-1);return}book_=k;$('tally').innerHTML=wordAt(n+'/8',756+wide('Dreams',66)+30,92,66,TEAL);
  const at=i=>`left:${em(92+i%4*138)};top:${em(82+(i/4|0)*160)}`,DAU=`<svg class="dau" viewBox="-30 -30 60 60" aria-hidden="true"><g filter="url(#worn)" transform="rotate(-14)" fill="${TEAL}"><circle r="26" fill="${PAPER}" fill-opacity=".72" stroke="${TEAL}" stroke-width="3"/><g transform="scale(.92)">${PAW}</g></g></svg>`;
  $('album').innerHTML=pz.map((p,i)=>found[i]?`<div style="${at(i)}"><img alt="${p.name} found" src="${STICK[i].src}" style="transform:rotate(${[-6,4,-3,5,3,-5,6,-2][i]}deg);filter:drop-shadow(0 .3em .1em rgba(80,25,45,.3))">${DAU}</div>`
   :`<button data-i="${i}" aria-expanded="false" aria-label="Missing dream ${i+1}, show a hint" style="${at(i)}">${i===FINAL&&n<FINAL?`<svg aria-hidden="true" viewBox="0 0 116 96">${GHOST}</svg>`:`<div class="bong" style="-webkit-mask:url(${STICK[i].src}) center/contain no-repeat;mask:url(${STICK[i].src}) center/contain no-repeat"></div>`}<span class="hoi">?</span></button>`).join('');for(const b of $('album').querySelectorAll('button'))b.onclick=e=>{e.stopPropagation();snd?.click();askHint(+b.dataset.i)};hint_=-1;askHint(-1)}
@@ -1154,8 +1157,7 @@ function orient(){const h=$('fishHint'),fish=firstFish(),help=!fish&&almost(step
 let step_=1/60;
 // Draw decals in world space against the scene depth buffer.
 let pathInk;
-function drawPath(eye,front,right,up,fx,fy){
- if(!firstFish())return;
+function inkPath(){
  if(!pathInk){
  const program=gl.createProgram();
  gl.attachShader(program,shader(gl.VERTEX_SHADER,`#version 300 es
@@ -1187,7 +1189,11 @@ function drawPath(eye,front,right,up,fx,fy){
  }`));
  gl.linkProgram(program);if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(program));
  pathInk={program};for(const k of ['eye','front','right','up','scale','goal','beat'])pathInk[k]=gl.getUniformLocation(program,k);
+ gl.useProgram(program);gl.bindVertexArray(null);gl.colorMask(false,false,false,false);gl.drawArraysInstanced(gl.TRIANGLE_STRIP,0,4,8);gl.colorMask(true,true,true,true);
  }
+}
+function drawPath(eye,front,right,up,fx,fy){
+ if(!firstFish())return;inkPath();
  const s=pathInk;gl.useProgram(s.program);gl.bindVertexArray(null);
  gl.uniform3fv(s.eye,eye);gl.uniform3fv(s.front,front);gl.uniform3fv(s.right,right);gl.uniform3fv(s.up,up);gl.uniform2f(s.scale,fx,fy);
  gl.uniform1f(s.beat,time);gl.uniform2f(s.goal,pz[0].eye[0],pz[0].eye[2]);gl.drawArraysInstanced(gl.TRIANGLE_STRIP,0,4,8);
@@ -1216,12 +1222,12 @@ function bind(){
 function needKeys(){const n=document.createElement('div');n.id='nokeys';n.setAttribute('role','note');n.innerHTML=sheet_(620,232,'M8 10Q310 3 612 9Q616 116 611 222Q310 229 9 223Q4 116 8 10Z','',{amp:2.6,sd:37})+'<b>Best on a computer</b><p>You need a keyboard and mouse to explore. Open this link on a computer to play.</p><button>I have a keyboard and mouse</button>';
  $('enter').style.visibility='hidden';$('menu').append(n);n.querySelector('button').onclick=()=>{n.remove();$('enter').style.visibility=''}}
 async function init(){
- setText();await new Promise(r=>setTimeout(r));await prepare();await stickers();ticketMission();bookLook();bind();
+ setText();await new Promise(r=>setTimeout(r));await prepare();await stickers();ticketMission();bookLook();bind();tuneUp();
  let go0;const go={deck:[[-7.0,4.2,-5.4],.97,-.61],top:[[6.9,4.2,7.6],.75,0],side:[[-10.1,3.6,4.08],-1.2,0],corridor:[[3.24,4.2,15.26],-1.03,0],mousebox:[[-7.57,4.2,12.6],-.924,-.1],butterfly:[[-2.83,0,12.28],-.2,.02],passage:[[-7.2,0,3.44],-1.57,0],yarn:[[-3.06,0,13.26],2.25,0]}[url.get('go')];
  for(let i=0;i<pz.length;i++)if(url.get('go')===pz[i].name.toLowerCase()){const p=pz[i],d=sub(p.target,p.eye);go0=[[p.eye[0],p.eye[1]-EYE,p.eye[2]],Math.atan2(d[0],d[2]),Math.atan2(d[1],Math.hypot(d[0],d[2]))]}
  let shot=data.shots.find(s=>s.name===url.get('view'));
  if(shot){pose([shot.pos[0],shot.pos[1]-EYE,shot.pos[2]],Math.atan2(shot.dir[0],shot.dir[2]),Math.atan2(shot.dir[1],Math.hypot(shot.dir[0],shot.dir[2])));$('menu').hidden=true}
- else if(go||go0)pose(...(go||go0));else home();recall();
+ else if(go||go0)pose(...(go||go0));else home();recall();chart();inkPath();
  render();if(gl.getError())throw Error('WebGL could not draw the scene');
  $('msg').hidden=true;if(!shot)$('menu').className='';if(!shot&&matchMedia('(pointer:coarse)').matches)needKeys();requestAnimationFrame(tick);if(!shot)setTimeout(()=>{if(!film)makeCard()},60)
 }
