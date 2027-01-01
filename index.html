@@ -28,7 +28,7 @@ button:focus-visible,input:focus-visible{outline:.25em dashed var(--teal);outlin
 .corner{position:absolute;right:2.6vw;bottom:3vh;font-size:calc(var(--k)*10);display:flex;gap:2.2em}.corner button{width:6.4em;height:6.4em;border-radius:50%;opacity:.92;transition:transform .2s,opacity .2s}.corner button:hover{transform:rotate(-5deg) scale(1.08);opacity:1}.corner svg{width:100%;height:100%;overflow:visible}
 .off .wave{display:none}:not(.off)>svg .cross{display:none}
 /* 2. ve nhiem vu */
-#brief{position:fixed;inset:0;background:rgba(31,13,46,.40)}#ticket{left:50%;top:50%;width:118em;height:62em;margin:-31em 0 0 -59em;animation:rise .38s ease-out}
+#brief{position:fixed;inset:0;background:rgba(31,13,46,.40)}#ticket:lang(vi),#ticket:lang(vi) strong,#ticket:lang(vi) span,#direction:lang(vi),#collect:lang(vi){font-family:Arial,sans-serif!important}#ticket{left:50%;top:50%;width:118em;height:62em;margin:-31em 0 0 -59em;animation:rise .38s ease-out}
 @keyframes rise{from{opacity:0;transform:translateY(1.4em)}}@keyframes in{from{opacity:0}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 /* nhac trong luc choi */
@@ -45,14 +45,14 @@ button:focus-visible,input:focus-visible{outline:.25em dashed var(--teal);outlin
 /* 5. so mo doi */
 #book{left:50%;top:50%;width:136em;height:84em;margin:-42em 0 0 -68em;animation:rise .3s ease-out}@media(max-aspect-ratio:1/1){#book{font-size:calc(var(--k)*6.4)}#ticket{font-size:calc(var(--k)*7.4)}#fishHint{font-size:calc(var(--k)*9.6)}}
 #album div{position:absolute;width:13.4em;height:13.4em;display:grid;place-items:center}#album img{max-width:100%;max-height:100%;display:block}#album svg{width:9.6em;height:9.6em;overflow:visible}#album button{position:absolute;width:13.4em;height:13.4em;display:grid;place-items:center;border-radius:1.4em}#album .bong{width:11em;height:11em;background:#b79bd3;opacity:.85;transition:opacity .2s,transform .2s}#album button:hover .bong,#album button:hover svg{transform:rotate(-3deg) scale(1.05)}#album button[aria-expanded=true]{background:rgba(255,189,32,.38)}#album .hoi{position:absolute;font-size:3.6em;font-weight:bold;opacity:.8}#album .dau{position:absolute;right:-.5em;bottom:-.3em;width:5em;height:5em}#tip{left:8.6em;top:40.6em;width:54.6em;height:4.4em;display:grid;place-items:center}#tip span{text-wrap:balance;font:italic bold 2.15em Georgia,serif;text-align:center;line-height:1.15}
-#actions{left:76em;top:22em;width:50em;height:40em}#actions.wait{pointer-events:none}#actions.wait button{opacity:.45}#actions button{transition:opacity .2s;left:0;height:7.4em;width:46em;text-align:left}
+#actions{left:76em;top:22em;width:50em;height:40em}#cont:disabled{opacity:.45;cursor:wait}#actions button{transition:opacity .2s;left:0;height:7.4em;width:46em;text-align:left}
 #actions button:not(#cont)::after{content:"";position:absolute;left:8em;bottom:.4em;width:0;height:.3em;border-radius:1em;background:var(--teal);transition:width .22s}#actions button:not(#cont):hover::after,#actions button:not(#cont):focus-visible::after{width:20em}
 #actions .icon{position:absolute;left:0;top:.7em;width:6em;height:6em}#score{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 @supports(interactivity:inert){#menu[hidden],#comfort[hidden],#brief[hidden],#hud[hidden],.cue[hidden]{display:block!important}#menu:not(.pause) #book{display:block}
 #menu[hidden],#comfort[hidden],#brief[hidden],#hud[hidden],.cue[hidden],#menu:not(.pause) #book{transition:none;opacity:.003!important;pointer-events:none;interactivity:inert}#menu,#comfort,#brief,#book,#hud,.cue{will-change:opacity}#brief[hidden] #ticket,.cue[hidden],#menu[hidden] #book,#menu:not(.pause) #book{animation:none}}
-#comfort:focus{outline:none}.tuning #book,.tuning #entry,.tuning .corner{display:none}.tuning #menu.pause{background:rgba(31,13,46,.18)}
+#comfort button:disabled{opacity:.58;cursor:default}#comfort:focus{outline:none}.tuning #book,.tuning #entry,.tuning .corner{display:none}.tuning #menu.pause{background:rgba(31,13,46,.18)}
 #comfort{position:absolute;left:50%;top:50%;width:76em;height:84em;margin:-42em 0 0 -38em;font-size:calc(var(--k)*10);padding:5.4em 7em}#comfort>*{position:relative}#comfort>.sheet{position:absolute;left:0;top:0}
-#comfort h2{margin:0 0 2.4em;font-size:1em}#comfort .row{display:grid;grid-template-columns:23em 1fr 9.6em;align-items:center;gap:1.6em;height:7.2em}#comfort .row>label,#comfort .row>span,#comfort output{font-size:2.3em;font-weight:bold}#comfort .row>label,#comfort .row>span{width:10.2em}#comfort output{text-align:right;color:var(--teal)}
+#comfort h2{margin:0 0 2.4em;font-size:1em}#comfort .row{display:grid;grid-template-columns:23em 1fr 9.6em;align-items:center;gap:1.6em;height:7.2em}#comfort .row>label,#comfort .row>span,#comfort output{font-size:2.3em;font-weight:bold}#comfort .row>label,#comfort .row>span{width:10.2em}#comfort #v_speed{font-size:2.05em;white-space:nowrap}#comfort output{text-align:right;color:var(--teal)}
 #comfort input{width:100%;height:3em;margin:0;accent-color:var(--ink);cursor:pointer}#comfort .row button{grid-column:3;font-size:2.2em;font-weight:bold;height:2.1em;border:.11em solid var(--ink);border-radius:.4em .7em .5em .6em}#comfort button[aria-pressed=true]{background:var(--wax)}
 body.still *{animation:none!important;transition:none!important}#comfort small{display:block;font:italic 1.9em Georgia,serif;margin:-.4em 0 0}#comfort .end{display:flex;justify-content:space-between;align-items:center;margin-top:3em;height:8em}#comfort .end button{position:relative;height:7em}
 /* 6. buu thiep */
@@ -77,12 +77,12 @@ body.touch #comfort .row button{position:relative}body.touch #comfort .row butto
 <canvas id="screen3d"></canvas><div id="veil"></div>
 <div id="menu" class="loading">
 <div id="entry" class="p" role="group" aria-label="Meow Museum, The Sleeping Giant"><div class="part" id="face_"></div><button id="enter" aria-label="Enter Museum"></button><div id="msg">Opening the museum…</div></div>
-<div class="corner"><button id="mute"></button><button id="tune" aria-label="Settings"></button></div>
+<div class="corner"><button id="tune" aria-label="Settings"></button></div>
 <div id="book" class="p" role="dialog" aria-label="Paused"><div id="album"></div><div id="tally"></div><div id="score"></div>
 <div id="actions"><button id="cont" class="cta" aria-label="Continue"></button><button id="set2" aria-label="Settings"></button><button id="hall" aria-label="Main Hall"></button><button id="restart" aria-label="Restart"></button><button id="quit" aria-label="Main Menu"></button></div></div>
 <div id="comfort" tabindex="-1" hidden role="dialog" aria-label="Settings"><h2 id="setHead"></h2>
 <div class="row"><label for="c_mouse"><span class="pc">Mouse sensitivity</span><span class="tc">Look sensitivity</span></label><input id="c_mouse" type="range" min="20" max="400" step="5"><output id="v_mouse"></output></div>
-<div class="row"><label for="c_speed">Movement speed</label><input id="c_speed" type="range" min="0.8" max="2.5" step="0.1"><output id="v_speed"></output></div>
+<div class="row"><label for="c_speed">Movement speed</label><input id="c_speed" type="range" min="0.8" max="2.5" step="0.01"><output id="v_speed"></output></div>
 <div class="row"><label for="c_fov">Field of view</label><input id="c_fov" type="range" min="50" max="75" step="1"><output id="v_fov"></output></div>
 <div class="row"><span>Center dot</span><button id="dot" aria-label="Center dot"></button></div>
 <div class="row"><span>Sound</span><button id="sound" aria-label="Sound"></button></div>
@@ -90,8 +90,8 @@ body.touch #comfort .row button{position:relative}body.touch #comfort .row butto
 <div class="row"><span>Reduced motion</span><button id="still" aria-label="Reduced motion"></button></div><small>Keeps one field of view. No zoom, no moving menus.</small>
 <div class="end"><button id="defaults" aria-label="Reset to default"></button><button id="done" class="cta" aria-label="Done"></button></div></div></div>
 <div id="point" hidden></div>
-<button id="hud" class="p" hidden aria-label="Press Esc to open the dream book"></button>
-<div id="brief" hidden role="dialog" aria-modal="true" aria-label="Find 8 hidden pictures in the museum"><section id="ticket" class="p"><button id="startHunt" class="cta" aria-label="Find the fish"></button></section></div>
+<button id="hud" class="p" hidden aria-label="Pause and open the dream book"></button>
+<div id="brief" hidden role="dialog" aria-modal="true" aria-label="Move to line up the pieces and reveal eight pictures"><section id="ticket" class="p"><button id="startHunt" class="cta" aria-label="Continue"></button></section></div>
 <div id="fishHint" class="p cue" hidden role="status"><div class="state"><div id="cueArt" aria-hidden="true"></div><div id="direction"></div></div></div>
 <div id="collect" class="p cue" hidden role="status" aria-label="Click to collect"></div><div id="skip" class="p cue" hidden aria-label="Skip"></div>
 <div id="toast" class="p" hidden role="status"></div><div id="stick" aria-hidden="true"><i></i></div><button id="hop" aria-label="Jump"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 14L50 34H39V50H25V34H14Z" fill="#ffbd20" stroke="#651937" stroke-width="4" stroke-linejoin="round"/></svg></button>
@@ -270,7 +270,7 @@ void main(){
 const airVs=`#version 300 es
 precision highp float;
 layout(location=0) in vec3 a;layout(location=1) in vec3 b;layout(location=2) in vec4 k;layout(location=3) in vec2 q;
-uniform vec3 eye,front,right,topDir;uniform vec2 proj;uniform float time,hush,pop,age;uniform vec4 bub,feet[3],ring;
+uniform vec3 eye,front,right,topDir;uniform vec2 proj;uniform float time,hush,pop,age;uniform vec4 bub,feet[5],ring;
 out vec2 st;out float fade,seed,dust;flat out vec4 sz;
 void main(){
  vec3 p;dust=k.z;seed=k.y;sz=vec4(b,k.x);
@@ -318,8 +318,8 @@ let cast,air,airLoc={},airCount=0,time=0;
 // ---- V5: goc nhin de chiu. Moi thong so nguoi choi chinh duoc nam o day, luu trong may nguoi choi. mouse la rad moi pixel, speed m/s, fov la goc doc tinh bang do
 // giu do mo ong kinh thi tien lui goc may de khung hinh khong doi
 const dolly=(S,far)=>{if(!comfort.still)return S.e.slice();const m=far*(1-(S.lens??FILM)/lensOf(comfort.fov)),c=Math.cos(S.pitch);return [S.e[0]+Math.sin(S.yaw)*c*m,S.e[1]+Math.sin(S.pitch)*m,S.e[2]+Math.cos(S.yaw)*c*m]};
-const EASY={mouse:.0003,speed:1.3,fov:50,dot:true,calm:true,still:matchMedia('(prefers-reduced-motion:reduce)').matches},LIMIT={mouse:[.0000599,.001201],speed:[.8,2.5],fov:[50,75]},comfort={...EASY};
-try{const s=JSON.parse(localStorage.getItem('meow-comfort')||'{}');if(!(s.look>=2))delete s.mouse;if(!(s.look>=3)&&s.fov===58)delete s.fov;for(const k in EASY){const v=s[k];if(typeof v!==typeof EASY[k])continue;if(!LIMIT[k])comfort[k]=v;else if(v>=LIMIT[k][0]&&v<=LIMIT[k][1])comfort[k]=v}}catch{}
+const EASY={mouse:.0003,speed:1.69,fov:50,dot:true,calm:true,still:matchMedia('(prefers-reduced-motion:reduce)').matches},LIMIT={mouse:[.0000599,.001201],speed:[.8,2.5],fov:[50,75]},comfort={...EASY};
+try{const s=JSON.parse(localStorage.getItem('meow-comfort')||'{}');if(!s.walkVersion&&s.speed===1.3)delete s.speed;if(!(s.look>=2))delete s.mouse;if(!(s.look>=3)&&s.fov===58)delete s.fov;for(const k in EASY){const v=s[k];if(typeof v!==typeof EASY[k])continue;if(!LIMIT[k])comfort[k]=v;else if(v>=LIMIT[k][0]&&v<=LIMIT[k][1])comfort[k]=v}}catch{}
 let calm=comfort.calm||comfort.still,near_k=0;const lensOf=deg=>Math.tan(deg*Math.PI/360),FILM=lensOf(62),FOCUS=.741;   // canh bay va canh ket duoc dung o goc 62 do; giu chuot phai thi nhin gan lai
 function tangent(){const base=lensOf(comfort.fov);if(!film)return base*(1+(FOCUS-1)*near_k);if(comfort.still)return base;if(film.end)return film.lens??FILM;const start=film.startLens??base;if(film.calm)return film.lens??start;return start+(FILM-start)*ease(clamp(film.t/1.1))}
 let film=null,veil=0;
@@ -470,14 +470,17 @@ async function prepare(){
    let kind=({M_Mural:2,M_Floor:3,M_Cat:4,M_CatHead:5,M_Glass:6,M_CaseGlass:7,M_Aisle:9,M_FrameDark:9,M_Night:9,M_Bench:9})[name]??(name.startsWith('M_PZ_')?8:m?0:1);
    const nm=o.name,who=nm==='N15_V2_Cam'?1:/^(Visitor|N1[45]_V_)/.test(nm)?0:/^(Guard|N1[45]_G_)/.test(nm)?2:-1,slot=/^(PZ|DK)_/.test(nm)?data.puzzles.findIndex(p=>p.key===nm.slice(3,5)):-1,dk=nm.startsWith('DK_')?slot:-1,rig=({S14_Pendulum:-20,S14_Hour:-21,S14_Minute:-22,S14_Second:-23})[nm]??(who>=0?bone_(nm):/^(Cat_|Face_|Paw_|PZ_18)/.test(nm)?1:nm.startsWith('Peeker_')&&nm!=='Peeker_Paws'?3:nm==='EX_Hop_Mat'?4:nm==='S4_Leaves'||nm==='S4_Vines'?5:0),face_=/^Face_Whisker_[01]/.test(nm)?10:/^Face_Whisker_/.test(nm)?11:nm==='Face_Nose'?12:nm.startsWith('Face_Mouth')?13:rig;
    const one={layer:j,name:nm,mat:name,dk,whole:nm.endsWith('_Whole'),rig:face_,who,shadow:o.shadow,pz:nm.startsWith('PZ_')?slot:-1,vao,count,offset:first*2,ball:[x,y,z,r],kind,cull:name==='M_Ink',color:m?.Color.slice(0,3)||[0,0,0],settings:m?[m.Scale,m.ToneVar,m.Shade*(name.startsWith('M_Cat')?.4:1),m.Lift]:[.5,0,0,0]};draws.push(one);
-   if(who===0){const c={M_Black:[.30,.215,.40],M_Coral:[.93,.55,.05],M_Map:[.87,.21,.38],M_Map2:[.95,.52,.60]}[name];draws.push({...one,who:1,color:c||one.color})}   // khach thu hai: long tim xam, tui vang, ban do hong
+   if(who===0){const c={M_Black:[.30,.215,.40],M_Coral:[.93,.55,.05],M_Map:[.87,.21,.38],M_Map2:[.95,.52,.60]}[name];draws.push({...one,who:1,color:c||one.color});
+    const chestnut={M_Black:[.58,.25,.135],M_Coral:[.035,.49,.45],M_Map:[.97,.62,.13],M_Map2:[1,.82,.42]};
+    const slate={M_Black:[.16,.36,.43],M_Coral:[.78,.20,.34],M_Map:[.52,.32,.68],M_Map2:[.83,.67,.90]};
+    draws.push({...one,who:3,color:chestnut[name]||one.color},{...one,who:4,color:slate[name]||one.color})}   // khach thu hai: long tim xam, tui vang, ban do hong
   }
  }
  {let j=0;for(const [name,q] of Object.entries(data.face)){// mieng mat va luoi
   const n=q.v.length/5,vao=gl.createVertexArray();gl.bindVertexArray(vao);gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(q.v),gl.STATIC_DRAW);
   gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,3,gl.FLOAT,false,20,0);gl.enableVertexAttribArray(2);gl.vertexAttribPointer(2,2,gl.FLOAT,false,20,12);gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,new Uint16Array(q.ix),gl.STATIC_DRAW);
   const c=[0,1,2].map(d=>q.v[(n>>1)*5+d]);draws.push({layer:0,name:'Face_'+name,mat:'M_Face',dk:-1,whole:false,rig:15+j++,who:-1,shadow:false,pz:-1,vao,count:q.ix.length,offset:0,ball:[...c,.7],kind:name==='lick'?12:11,cull:false,color:[0,0,0],settings:[1,0,0,0]})}}
- draws.sort((a,b)=>(a.kind===7)-(b.kind===7)||(a.who>=0)-(b.who>=0)||a.kind-b.kind||a.pz-b.pz||(a.pz>=0?a.layer-b.layer:0));
+ draws.sort((a,b)=>(a.kind===7)-(b.kind===7)||a.who-b.who||a.kind-b.kind||a.pz-b.pz||(a.pz>=0?a.layer-b.layer:0));
  {// bong cua nang: canh dung yen ve mot lan luc mo cua, khach va bao ve ve them moi khung hinh tren ban sao
   const p=gl.createProgram();gl.attachShader(p,shader(gl.VERTEX_SHADER,`#version 300 es
 precision highp float;layout(location=0) in vec3 pos;${live}void main(){vec3 p=pos,m=vec3(0.,1.,0.);move(p,m);gl_Position=vec4((p.xz+vec2(1.44,.515)*p.y)/24.,1.-(p.y+1.)/10.,1);}`));gl.attachShader(p,shader(gl.FRAGMENT_SHADER,`#version 300 es
@@ -501,7 +504,7 @@ precision mediump float;void main(){}`));gl.linkProgram(p);gl.useProgram(p);
   for(const r of data.air.rays)for(let i=0;i<8;i++)six(r.slice(0,3),r.slice(3,6),[r[6],r[7],0,r[8]??1],[[-1,i/8],[1,i/8],[-1,i/8+.125],[1,i/8+.125]]);
   for(const b of data.air.blots||[])six(b.slice(0,3),[b[3],b[6],b[4]],[b[8]?1:0,b[5],11,b[7]],[[-1,-1],[1,-1],[-1,1],[1,1]]);
   for(const r of data.air.dust)six(r.slice(0,3),r.slice(0,3),[r[3],r[4],1,0],[[-1.3,-.4],[.9,-.6],[-.8,.5],[1.3,.5]]);
-  six([0,0,0],[0,0,0],[1,0,4,0],[[-1,-1],[1,-1],[-1,1],[1,1]]);for(const k of [1,2])six([0,0,0],[0,0,0],[1,k,4,0],[[-1,-1],[1,-1],[-1,1],[1,1]]);
+  six([0,0,0],[0,0,0],[1,0,4,0],[[-1,-1],[1,-1],[-1,1],[1,1]]);for(const k of [1,2,3,4])six([0,0,0],[0,0,0],[1,k,4,0],[[-1,-1],[1,-1],[-1,1],[1,1]]);
   for(let i=0;i<9;i++)six([0,0,0],[0,0,0],[1,(i+.3*(i%2))/9,5,0],[[-1,-.6],[1,-1],[-1,.6],[1,1]]);six([0,0,0],[0,0,0],[1,0,3,0],[[-1.1,-1.1],[1.1,-1.1],[-1.1,1.1],[1.1,1.1]]);
   for(let j=0;j<3;j++)for(let i=0;i<26;i++)six([0,0,0],[0,0,0],[j,(i+.35*(i%2))/26,7,0],[[-1,-.6],[1,-1],[-1,.6],[1,1]]);
   airCount=v.length/12;const vao=gl.createVertexArray();gl.bindVertexArray(vao);gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(v),gl.STATIC_DRAW);
@@ -630,9 +633,14 @@ function match(eye,yaw,pitch,focus,aspect){
 const ACT=1.35;let tacked=pz.map(()=>0),pulse_=pz.map(()=>9),rung_=pz.map(()=>false),close_=pz.map(()=>0),react={i:-1,t:-99},motes=0,breath={k:0,f:0,T:5.5,last:-1};   // ACT: hinh dien tren tuong bao lau roi moi vao giac mo
 const alive={mimic:new Float32Array(12),look:[0,0,0,0],ring:[0,0,0,9],wave:[1,.93,.77],popped:-99,life:[0,0,0,0],pop:0,bub:[0,0,0,0],age:9,tint:[1,.93,.77],stir:-99},ease=x=>x*x*(3-2*x),clamp=x=>Math.min(1,Math.max(0,x));
 // ---- buoc 12: hai khach di khap hai tang, bao ve vong quanh meo. Moi nguoi mot vong khep kin tren luoi di duoc, lech trai phai de nhuong nhau
-const STRIDE=.10,crew=['Visitor','Visitor2','Guard'].map((name,id)=>{const w=data.walks[name],n=w.pts.length,d=[0];for(let i=1;i<=n;i++)d.push(d[i-1]+Math.hypot(w.pts[i%n][0]-w.pts[i-1][0],w.pts[i%n][1]-w.pts[i-1][1]));
+
+for(const [name,base,start,speed,delay] of [['Visitor3','Visitor',7,.51,.85],['Visitor4','Visitor2',7,.66,1.55]]){
+ const path=data.walks[base];
+ data.walks[name]={...path,yaw:data.walks.Visitor.yaw,start,speed,stops:path.stops.map(([k,a,t])=>[k,a,t*delay])};
+}
+const STRIDE=.10,crew=['Visitor','Visitor2','Guard','Visitor3','Visitor4'].map((name,id)=>{const w=data.walks[name],n=w.pts.length,d=[0];for(let i=1;i<=n;i++)d.push(d[i-1]+Math.hypot(w.pts[i%n][0]-w.pts[i-1][0],w.pts[i%n][1]-w.pts[i-1][1]));
  const c={id,name,...w,n,d,L:d[n],guard:name==='Guard',gest:0,yaw0:id===1?data.walks.Visitor.yaw:w.yaw,dir:1,off:0,v:0,phase:0,amt:0,stuck:0,hold:0,greet:0,rest:0,beat:id*2.1,next:w.start},k=w.stops[w.start];
- c.s=d[k[0]];c.wait=k[2]*(id===1?.4:1);c.face=c.yaw=k[1];const p=spot(c,c.s);[c.x,c.z,c.y]=p;c.next=(c.next+1)%c.stops.length;return c});
+ c.s=d[k[0]];c.wait=k[2]*(id===1?.4:1);c.face=c.yaw=k[1];const p=spot(c,c.s);[c.x,c.z,c.y]=p;if(id===3)c.dir=-1;c.next=(c.next+c.dir+c.stops.length)%c.stops.length;return c});
 function spot(c,s){s=(s%c.L+c.L)%c.L;let a=0,b=c.n;while(b-a>1){const m=a+b>>1;c.d[m]<=s?a=m:b=m}const p=c.pts[a],q=c.pts[(a+1)%c.n],t=(s-c.d[a])/(c.d[a+1]-c.d[a]||1),u=c.pts[(a+c.n-2)%c.n],v=c.pts[(a+3)%c.n],l=Math.hypot(v[0]-u[0],v[1]-u[1])||1;
  return [p[0]+(q[0]-p[0])*t,p[1]+(q[1]-p[1])*t,p[2]+(q[2]-p[2])*t,(t<.5?p:q)[3],p[4],(v[0]-u[0])/l,(v[1]-u[1])/l]}
 const place_=(p,o)=>[p[0]+p[6]*o,p[1]-p[5]*o],stand=(x,z,y)=>{const i=Math.round(x/.08)+300+601*(Math.round(z/.08)+300);return [i,i+361201].some(k=>nav[k]&&Math.abs((nav[k]-1)/50-y)<.3)};
@@ -644,7 +652,7 @@ function snap_(c,dt,fr){const u=c.snap+=dt,go=(a,b,x,y)=>ramp(a,b,u)-ramp(x,y,u)
 function stroll(c,dt){
  const px=pos[0]-c.x,pz_=pos[2]-c.z,near=play&&!film&&Math.abs(height-c.y)<1.2?Math.hypot(px,pz_):99,P=spot(c,c.s),ox=c.x,oz=c.z;let want=c.yaw,go=0,aim=c.off;
  c.rest-=dt;c.greet-=dt;
- const fr=c.guard?.5:[.45,.56][c.id],seen=c.guard&&near<3.1&&sight(c),face=Math.atan2(px,pz_);c.t+=dt;c.look=c.guard?[.34*Math.sin(time*.55+c.beat),.03]:[.07*Math.sin(time*.4+c.beat),.27-.2*ramp(.86,1,Math.sin(time*(.75+c.id*.17)+c.beat*2))];
+ const fr=c.guard?.5:[.45,.56,0,.53,.49][c.id],seen=c.guard&&near<3.1&&sight(c),face=Math.atan2(px,pz_);c.t+=dt;c.look=c.guard?[.34*Math.sin(time*.55+c.beat),.03]:[.07*Math.sin(time*.4+c.beat),.27-.2*ramp(.86,1,Math.sin(time*(.75+c.id*.17)+c.beat*2))];
  if(c.guard){// thay nguoi choi, quay dau, dung vung, gio tay, giu, ha tay roi moi di
   if(!c.act&&near>3.0)c.met=false;
   if(!c.act&&seen&&near<2.3&&c.rest<0&&!c.met){c.act=1;c.t=0;c.met=true}
@@ -706,7 +714,14 @@ function aim_(c,k,walk,v,rest){
  if(!walk){const q=c.goal,[x,z]=wing(c,q[0],q[1],c.wish,k);return [...foothold(x,z,c.wish,c.y),c.wish]}
  const D=.16+.34*v,m=Math.min(v*rest+.29*D,Math.max(0,c.left)),P=spot(c,c.s+m*c.dir),o=(c.lat||0)*Math.min(rest+.12,.35),lag=place_(spot(c,c.s),c.off),[x1,z1]=place_(P,c.off+o),x0=x1+(c.x-lag[0])*.6,z0=z1+(c.z-lag[1])*.6,a=Math.atan2(P[5]*c.dir,P[6]*c.dir)+Math.atan2((c.lat||0)*c.dir,Math.max(v,.3))*.8,b=c.yaw+Math.max(-.7,Math.min(.7,turnTo(c.yaw,a))),w0=wing(c,x0,z0,b,k),o0=wing(c,c.x,c.z,b,k),far=Math.hypot(w0[0]-o0[0],w0[1]-o0[1]),cap=Math.min(1,(.13+v*rest)/(far||1)),x=o0[0]+(w0[0]-o0[0])*cap,z=o0[1]+(w0[1]-o0[1])*cap;return [...foothold(x,z,b,P[2],[o0[0]+Math.sin(b)*v*rest,o0[1]+Math.cos(b)*v*rest]),b]}
 const slack=(c,f,k)=>{const t=wing(c,c.x,c.z,c.yaw,k);return Math.hypot(f.p[0]-t[0],f.p[2]-t[1])};
-const leash=(c,x,z)=>{let k=1;for(let i=0;i<2;i++){const f=c.foot[i];if(!f.on)continue;const t=wing(c,c.x,c.z,c.yaw,i),n=wing(c,x,z,c.yaw,i),d0=Math.hypot(f.p[0]-t[0],f.p[2]-t[1]),d1=Math.hypot(f.p[0]-n[0],f.p[2]-n[1]);if(d1>.15&&d1>d0)k=Math.min(k,clamp((.185-d1)/.035))}return k};   // than khong duoc di qua xa chan tru: thieu tam voi thi than cham lai cho buoc chan
+const leash=(c,x,z)=>{let k=1;
+ for(const other of crew){
+   if(c===other||Math.abs(c.y-other.y)>1.1)continue;
+   const d=Math.hypot(c.x-other.x,c.z-other.z);
+   if(d>.75)continue;
+   const next=Math.hypot(x-other.x,z-other.z);
+   if(next<.61&&next<d)k=Math.min(k,clamp((d-.61)/(d-next)));
+ }for(let i=0;i<2;i++){const f=c.foot[i];if(!f.on)continue;const t=wing(c,c.x,c.z,c.yaw,i),n=wing(c,x,z,c.yaw,i),d0=Math.hypot(f.p[0]-t[0],f.p[2]-t[1]),d1=Math.hypot(f.p[0]-n[0],f.p[2]-n[1]);if(d1>.15&&d1>d0)k=Math.min(k,clamp((.185-d1)/.035))}return k};   // than khong duoc di qua xa chan tru: thieu tam voi thi than cham lai cho buoc chan
 function gait(c,dt,v,go,want){
  const F=c.foot,flying=F.findIndex(f=>!f.on),near=Math.max(0,c.v)/9,fx=Math.sin(c.yaw),fz=Math.cos(c.yaw),walk=c.v>.07&&(go>0||c.v>.16);c.ds+=dt;
  c.goal=[c.x+fx*(go>0?0:near),c.z+fz*(go>0?0:near)];c.wish=c.yaw+Math.max(-.6,Math.min(.6,turnTo(c.yaw,want)));
@@ -769,11 +784,11 @@ function pose_(c,dt){
   const pole=ap(Rc,c.guard&&k?lerp3([s*.55,-.25,-.8],[s*.75,-.65,.05],g):c.guard?[s*.55,-.25,-.8]:[s*.62,-.78,-.12]),E=limb(c,'arm'+S,'fore'+S,sh,W,pole);put(c,'hand'+S,R,E);
   if(c.guard&&k){c.nam=c.act===6?1:c.act===5&&c.nam?1:0;const cl=c.nam?1:1-ramp(.52,.86,g);put(c,'finger',mm(R,RX(Math.PI*cl)),v3(E,ap(R,off3(BJ.finger.a,BJ.handR.a))))}
  }
- if(c.id===0)put(c,'finger',Rc,Tc);else if(c.guard)put(c,'map',Rc,Tc);
+ if(!c.guard&&c.id!==1)put(c,'finger',Rc,Tc);else if(c.guard)put(c,'map',Rc,Tc);
  c.bagA+=(Math.min(.16,Math.abs(c.spin)*.07)-c.bagA)*(1-Math.exp(-dt*5));put(c,'bag',mm(Rc,mm(RZ(-c.bagA-.012-.012*Math.sin(t*1.7)),RX(.03*Math.sin(t*1.3)))),at(BJ.bag.a));
  // duoi: goc cong theo chieu dai, moi dot theo dot truoc co tre
  const back=ground(c.x-fx*.30,c.z-fz*.30,c.y);c.up+=(clamp((back-c.y)/.22)*.75-c.up)*(1-Math.exp(-dt*6));const el=[-.42,-.34,-.06,.34,.72,1.0,1.16,1.22];let T=v3(Tp,ap(Rp,off3(BJ.tail0.a,BJ.pelvis.a)));
- for(let i=0;i<8;i++){const o=i?c.tail[i-1]:c.yaw+roll*.8,w=o+(i?[1,-1,1][c.id]*(.10+.02*i)+(.05+.05*(1-amt))*Math.sin(t*1.5-i*.55):.06*Math.sin(t*1.5));c.tail[i]+=turnTo(c.tail[i],w)*(1-Math.exp(-dt*(15-i*.6)));const d=turnTo(o,c.tail[i]);if(Math.abs(d)>.42)c.tail[i]=o+.42*Math.sign(d);
+ for(let i=0;i<8;i++){const o=i?c.tail[i-1]:c.yaw+roll*.8,w=o+(i?[1,-1,1,-1,1][c.id]*(.10+.02*i)+(.05+.05*(1-amt))*Math.sin(t*1.5-i*.55):.06*Math.sin(t*1.5));c.tail[i]+=turnTo(c.tail[i],w)*(1-Math.exp(-dt*(15-i*.6)));const d=turnTo(o,c.tail[i]);if(Math.abs(d)>.42)c.tail[i]=o+.42*Math.sign(d);
   const R=mm(RY(c.tail[i]),RX(el[i]*(1-.12*amt)+c.up*(i<4?1:.35)+.05*Math.sin(t*1.25-i*.5)));put(c,'tail'+i,R,T);T=v3(T,ap(R,[0,0,-RIG.len.tail0]))}
 }
 
@@ -919,9 +934,11 @@ function count(){return found.filter(Boolean).length}
 // bang Camera & Comfort. Gentle camera bat thi khong bay, chi mo sang canh meo roi mo ve
 function tune(k,v,save=true){
  if(k)comfort[k]=v;calm=comfort.calm||comfort.still;document.body.classList.toggle('still',comfort.still);frame_=lensOf(comfort.fov);dirty=true;
- for(const [id,text] of [['mouse',Math.round(comfort.mouse/EASY.mouse*100)+'%'],['speed',comfort.speed.toFixed(1)+' m/s'],['fov',comfort.fov+'°']]){$('c_'+id).value=id==='mouse'?Math.round(comfort.mouse/EASY.mouse*100):comfort[id];$('v_'+id).textContent=text}
+ for(const [id,text] of [['mouse',Math.round(comfort.mouse/EASY.mouse*100)+'%'],['speed',comfort.speed.toFixed(2)+' m/s'],['fov',comfort.fov+'°']]){$('c_'+id).value=id==='mouse'?Math.round(comfort.mouse/EASY.mouse*100):comfort[id];$('v_'+id).textContent=text}
  for(const id of ['dot','calm','still']){$(id).textContent=comfort[id]?'On':'Off';$(id).setAttribute('aria-pressed',comfort[id])}
- if(save)try{localStorage.setItem('meow-comfort',JSON.stringify({...comfort,look:3}))}catch{}
+ $('calm').disabled=comfort.still;$('calm').textContent=calm?'On':'Off';$('calm').setAttribute('aria-pressed',calm);
+ $('calm').parentElement.nextElementSibling.textContent=comfort.still?'Always on with Reduced motion.':'Fades between views instead of flying.';
+ if(save)try{localStorage.setItem('meow-comfort',JSON.stringify({...comfort,look:3,walkVersion:1}))}catch{}
 }
 const setCalm=c=>tune('calm',c),panel=on=>{document.body.classList.toggle('tuning',on);$('comfort').hidden=!on;if(on)$('comfort').focus({preventScroll:true})};
 function look(dt){
@@ -967,7 +984,7 @@ function tick(now){
 let waiting;
 function pause(){vel=[0,0];
  play=false;keys={};drop_();zoom=false;dirty=true;$('menu').className='pause';$('score').textContent=count()+' of '+pz.length+' pictures found';bookLook();$('toast').hidden=true;$('menu').hidden=false;signs();
- $('actions').className='wait';clearTimeout(waiting);waiting=setTimeout(()=>$('actions').className='',1350)
+ clearTimeout(waiting);$('actions').className='';if(!touch){$('cont').disabled=true;waiting=setTimeout(()=>$('cont').disabled=false,1350)}else $('cont').disabled=false
 }
 function mission(){
  $('menu').hidden=true;$('brief').hidden=false;$('startHunt').focus({preventScroll:true});chart();
@@ -1037,14 +1054,21 @@ function ticketMenu(){// ve doc: than ve va cuong, xe roi nhau duoc
  if(!up)s+=art(44,y,400,700-y-12,leaf(6,30,1.25,14)+leaf(120,70,1.0,162))+post(182,Math.min(y+2,548),258,-8);s+=art(20,H-8,440,16,`<path d="M4 8H436" stroke="${INK}" stroke-width="4" stroke-linecap="round" stroke-dasharray="1 12"/>`)+'</div>';el.innerHTML=s;
  $('enter').style.top=em(H);$('msg').style.top=(H+58)/24+'em';$('enter').innerHTML=sheet_(480,196,'M13 0H467A13 13 0 0 0 480 13V170L454 196H284A44 44 0 0 0 196 196H26L0 170V13A13 13 0 0 0 13 0Z','',{sd:9})+wax(36,24,408,112,3)+`<div style="position:absolute;left:${em(240-165)};top:${em(80-fit('Enter Museum',330)/2)}">${word('Enter Museum',fit('Enter Museum',330))}</div>`;
 }
+const vi=/^vi\b/i.test(navigator.language);
 function ticketMission(){
- const f=STICK[0],shard=(id,pts,dx,dy,t)=>`<clipPath id="${id}"><path d="${pts}"/></clipPath><g transform="translate(${dx} ${dy}) rotate(${t} 100 55)"><image href="${f.src}" width="200" height="${200*f.h/f.w}" style="filter:drop-shadow(0 2px 1px rgba(80,25,45,.35))" clip-path="url(#${id})"/></g>`,H=200*f.h/f.w;
- const how=shard('sa',`M0 0H64L50 ${H}H0Z`,8,34,-13)+shard('sb',`M64 0H132L112 ${H*.55}L55 ${H*.62}Z`,8,-14,8)+shard('sc',`M55 ${H*.62}L112 ${H*.55}L124 ${H}H50Z`,0,48,-6)+shard('sd',`M132 0H200V${H}H124L112 ${H*.55}Z`,40,12,12)
-  +`<path d="M262 62q26 -14 52 0" ${S(3.4)} stroke-dasharray="2 9"/><g transform="translate(386 62)"><ellipse cy="66" rx="58" ry="15" fill="${WAX}" fill-opacity=".55" stroke="${INK}" stroke-width="3"/><ellipse cy="66" rx="36" ry="8.5" fill="${PAPER}" stroke="${INK}" stroke-width="2.4"/><path ${S(3.2,'#ffedd2')} d="M22 56C50 58 56 34 44 26C38 22 34 30 38 36C40 46 30 48 22 44"/><path ${S(3.2,'#ffedd2')} d="M-15 2C-32 22 -32 50 -25 66H25C32 50 32 22 15 2Z"/><path ${S(2.8)} d="M-8 66V50M8 66V50"/><path fill="#f7a34c" d="M-27 34l12 3-13 5ZM27 34l-12 3 13 5Z"/><g transform="translate(-42 -47) scale(.345)">${CAT.replace(/<path d="M42 140.*?<\/g>$/,'</g>')}</g></g><path d="M458 62q26 -14 52 0" ${S(3.4)} stroke-dasharray="2 9"/><path d="M504 50l14 13-18 7" ${S(3.4)}/><image href="${f.src}" x="546" y="${62-H*.55}" width="220" height="${220*f.h/f.w}" style="filter:drop-shadow(0 3px 1px rgba(80,25,45,.35))"/>`;
+ if(vi){$('ticket').lang='vi';$('direction').lang='vi';$('collect').lang='vi';$('brief').setAttribute('aria-label','Tìm đúng góc nhìn để ghép tám bức tranh');}
+
+ const flower=split=>['#e6797c','#4caeab','#f6ac47','#9870bc'].map((fill,i)=>
+   '<path transform="rotate('+90*i+') translate(0 '+(split?-23:0)+')" d="M0 0Q-57 -49 -4 -56Q49 -58 0 0Z" stroke="'+INK+'" stroke-width="3" fill="'+fill+'"/>').join('')+
+   '<circle r="13" fill="'+WAX+'" stroke="'+INK+'" stroke-width="3"/>';
+ const how='<g transform="translate(119 78) rotate(-18)">'+flower(true)+'</g>'
+  +`<path d="M262 62q26 -14 52 0" ${S(3.4)} stroke-dasharray="2 9"/><g transform="translate(386 62)"><ellipse cy="66" rx="58" ry="15" fill="${WAX}" fill-opacity=".55" stroke="${INK}" stroke-width="3"/><ellipse cy="66" rx="36" ry="8.5" fill="${PAPER}" stroke="${INK}" stroke-width="2.4"/><path ${S(3.2,'#ffedd2')} d="M22 56C50 58 56 34 44 26C38 22 34 30 38 36C40 46 30 48 22 44"/><path ${S(3.2,'#ffedd2')} d="M-15 2C-32 22 -32 50 -25 66H25C32 50 32 22 15 2Z"/><path ${S(2.8)} d="M-8 66V50M8 66V50"/><path fill="#f7a34c" d="M-27 34l12 3-13 5ZM27 34l-12 3 13 5Z"/><g transform="translate(-42 -47) scale(.345)">${CAT.replace(/<path d="M42 140.*?<\/g>$/,'</g>')}</g></g><path d="M458 62q26 -14 52 0" ${S(3.4)} stroke-dasharray="2 9"/><path d="M504 50l14 13-18 7" ${S(3.4)}/><g transform="translate(647 75) rotate(-18) scale(1.16)">${flower(false)}</g>`;
  $('ticket').insertAdjacentHTML('afterbegin',sheet_(1180,620,'M28 0H824A26 26 0 0 0 876 0H1152L1180 28V266A44 44 0 0 0 1180 354V592L1152 620H876A26 26 0 0 0 824 620H28L0 592V354A44 44 0 0 0 0 266V28Z','M38 18H812A38 38 0 0 0 834 32V588A38 38 0 0 0 812 602H38L18 582V366A58 58 0 0 0 18 254V38Z',{sd:13})
-  +wordAt('Find 8 hidden pictures',425,52,Math.min(70,fit('Find 8 hidden pictures',720)),INK,true)+wordAt('in the museum',425,142,52,INK,true)+art(44,222,770,160,how)+`<div style="left:0;top:${em(394)};width:${em(850)};text-align:center"><span style="font-size:2.45em;font-weight:bold">Follow the arrows to the gold ring.<br><span class="pc">Stand still and move the mouse to line up the fish.</span><span class="tc">Left thumb to walk. Drag on the right to look.</span></span></div>`
-  +art(842,36,16,548,`<path d="M8 4V544" stroke="${INK}" stroke-width="4.4" stroke-linecap="round" stroke-dasharray="1 13"/>`)+stick(0,1012,206,236,-8)+art(900,330,230,200,[0,1,2].map(i=>`<g transform="translate(${58+i*56} ${150-i*48}) rotate(-41) scale(${.92-i*.1})">${ARROW()}</g>`).join(''))+art(1030,470,120,100,leaf(8,60,1.1,-14)));
- $('startHunt').style.cssText=`left:${em(225)};top:${em(492)};width:${em(400)};height:${em(96)}`;$('startHunt').innerHTML=wax(0,0,400,96,6)+`<div style="position:absolute;left:${em(200-wide('Find the fish',50)/2)};top:${em(23)}">${word('Find the fish',50)}</div>`;
+  +art(44,198,770,160,how)
+  +`<div style="top:4.6em;width:85em;text-align:center"><strong style="font:bold 5.8em Georgia,serif">${vi?'Ghép 8 bức tranh':'Line up the pieces'}</strong><br><span style="font:bold italic 3.5em Georgia,serif;color:var(--teal)">${vi?'Tìm đúng góc nhìn để ghép các mảnh màu':'Find the right angle to reveal 8 pictures'}</span></div>
+  <div style="left:0;top:37.2em;width:85em;text-align:center"><span style="font-size:2.85em;font-weight:bold;line-height:1.26"><span class="pc">${vi?'Dùng WASD đi theo mũi tên đến vòng vàng.<br>Rê chuột để các mảnh màu khớp thành hình.':'Use WASD to follow the arrows to the gold ring.<br>Move the mouse to line up the colored pieces.'}</span><span class="tc">${vi?'Kéo bên trái để đi theo mũi tên đến vòng vàng.<br>Vuốt bên phải để ghép các mảnh màu thành hình.':'Drag on the left to reach the gold ring.<br>Drag on the right to line up the colored pieces.'}</span></span></div>`
+  +art(842,36,16,548,`<path d="M8 4V544" stroke="${INK}" stroke-width="4.4" stroke-linecap="round" stroke-dasharray="1 13"/>`)+post(892,126,248,-12)+art(900,330,230,200,[0,1,2].map(i=>`<g transform="translate(${58+i*56} ${150-i*48}) rotate(-41) scale(${.92-i*.1})">${ARROW()}</g>`).join(''))+art(1030,470,120,100,leaf(8,60,1.1,-14)));
+ if(vi)$('startHunt').setAttribute('aria-label','Tiếp tục');$('startHunt').style.cssText=`left:${em(225)};top:${em(492)};width:${em(400)};height:${em(96)}`;$('startHunt').innerHTML=wax(0,0,400,96,6)+`<div style="position:absolute;left:${em(200-wide('Continue',50)/2)};top:${em(23)}">${vi?'<span style="font:bold 4.3em Arial,sans-serif;display:block;width:6em;text-align:center">Tiếp tục</span>':word('Continue',50)}</div>`;
 }
 const BUTTON=(id,t,ic)=>{$(id).innerHTML=icon(ic,0,7,58)+`<div style="position:absolute;left:8em;top:1.6em">${word(t,40)}</div>`};
 function dreamBook(){
@@ -1072,12 +1096,12 @@ function askHint(i){hint_=hint_===i?-1:i;const n=count();$('place').innerHTML=hi
 let book_='';function bookLook(){const n=count(),k=found.join();if(k===book_){hint_=-1;askHint(-1);return}book_=k;$('tally').innerHTML=wordAt(n+'/8',756+wide('Dreams',66)+30,92,66,TEAL);
  const at=i=>`left:${em(92+i%4*138)};top:${em(82+(i/4|0)*160)}`,DAU=`<svg class="dau" viewBox="-30 -30 60 60" aria-hidden="true"><g filter="url(#worn)" transform="rotate(-14)" fill="${TEAL}"><circle r="26" fill="${PAPER}" fill-opacity=".72" stroke="${TEAL}" stroke-width="3"/><g transform="scale(.92)">${PAW}</g></g></svg>`;
  $('album').innerHTML=pz.map((p,i)=>found[i]?`<div style="${at(i)}"><img alt="${p.name} found" src="${STICK[i].src}" style="transform:rotate(${[-6,4,-3,5,3,-5,6,-2][i]}deg);filter:drop-shadow(0 .3em .1em rgba(80,25,45,.3))">${DAU}</div>`
-  :`<button data-i="${i}" aria-expanded="false" aria-label="Missing dream ${i+1}, show a hint" style="${at(i)}">${i===FINAL&&n<FINAL?`<svg aria-hidden="true" viewBox="0 0 116 96">${GHOST}</svg>`:`<div class="bong" style="-webkit-mask:url(${STICK[i].src}) center/contain no-repeat;mask:url(${STICK[i].src}) center/contain no-repeat"></div>`}<span class="hoi">?</span></button>`).join('');for(const b of $('album').querySelectorAll('button'))b.onclick=e=>{e.stopPropagation();snd?.click();askHint(+b.dataset.i)};hint_=-1;askHint(-1)}
-function collectLook(){const w=touch?'Tap to collect':'Click to collect',n=Math.round(158+wide(w,48));$('collect').innerHTML=sheet_(n,114,`M6 8Q${n/2} 0 ${n-7} 6Q${n-1} 57 ${n-8} 107Q${n/2} 114 8 109Q1 57 6 8Z`,'',{amp:3.6,sd:43,shade:.4})+art(26,10,92,94,touch?tapArt:mouseArt(true))+wordAt(w,124,33,48);$('collect').style.width=em(158+wide(w,48));$('collect').setAttribute('aria-label',w)}
+  :`<button data-i="${i}" aria-expanded="false" aria-label="Missing dream ${i+1}, show a hint" style="${at(i)}">${i===0||i===FINAL&&n<FINAL?`<svg aria-hidden="true" viewBox="0 0 116 96">${GHOST}</svg>`:`<div class="bong" style="-webkit-mask:url(${STICK[i].src}) center/contain no-repeat;mask:url(${STICK[i].src}) center/contain no-repeat"></div>`}<span class="hoi">?</span></button>`).join('');for(const b of $('album').querySelectorAll('button'))b.onclick=e=>{e.stopPropagation();snd?.click();askHint(+b.dataset.i)};hint_=-1;askHint(-1)}
+function collectLook(){const w=touch?'Tap to collect':'Click to collect',n=Math.round(158+wide(w,48));$('collect').innerHTML=sheet_(n,114,`M6 8Q${n/2} 0 ${n-7} 6Q${n-1} 57 ${n-8} 107Q${n/2} 114 8 109Q1 57 6 8Z`,'',{amp:3.6,sd:43,shade:.4})+art(26,10,92,94,touch?tapArt:mouseArt(true))+(vi?'<div style="top:3.4em;left:12.4em"><b style="font-size:3.5em">'+(touch?'Chạm để nhận':'Nhấp để nhận')+'</b></div>':wordAt(w,124,33,48));$('collect').style.width=em(158+wide(w,48));$('collect').setAttribute('aria-label',vi?(touch?'Chạm để nhận':'Nhấp để nhận'):w)}
 function smallPapers(){
  const strip=(w,h,s)=>sheet_(w,h,`M6 8Q${w/2} 0 ${w-7} 6Q${w-1} ${h/2} ${w-8} ${h-7}Q${w/2} ${h} 8 ${h-5}Q1 ${h/2} 6 8Z`,'',{amp:3.6,sd:s,shade:.4});
  $('fishHint').insertAdjacentHTML('afterbegin',strip(900,130,41));collectLook();$('skip').innerHTML=strip(150,70,45)+wordAt('Skip',75,19,31,INK,true);
- $('mute').innerHTML=`<svg viewBox="0 0 64 64" aria-hidden="true">${ICON.sound.replaceAll(INK,'#2a1338').replaceAll('4.8','11')+ICON.sound.replaceAll(INK,PAPER)}</svg>`;$('tune').innerHTML=`<svg viewBox="0 0 64 64" aria-hidden="true">${ICON.gear.replaceAll(INK,'#2a1338').replaceAll('4.4','10.5')+ICON.gear.replaceAll(INK,PAPER)}</svg>`;
+ $('tune').innerHTML=`<svg viewBox="0 0 64 64" aria-hidden="true">${ICON.gear.replaceAll(INK,'#2a1338').replaceAll('4.4','10.5')+ICON.gear.replaceAll(INK,PAPER)}</svg>`;
  $('comfort').insertAdjacentHTML('afterbegin',sheet_(760,840,'M26 6Q380 0 736 8L754 30Q760 420 750 812L730 834Q380 840 28 832L8 808Q0 420 8 28Z','M34 22H726L738 36V804L724 818H36L22 804V36Z',{sd:51,shade:.45}));$('setHead').innerHTML=word('Settings',56);$('setHead').setAttribute('aria-label','Settings');
  $('defaults').innerHTML=word('Reset',38);$('done').innerHTML=wax(-40,-12,210,84,8)+word('Done',44);$('done').style.cssText='width:13em;margin-right:3em;padding-left:1.6em';$('defaults').style.padding='0 1em';
  let X0=0;{const t='Save Postcard',w=wide(t,52)+124;$('save').innerHTML=strip(Math.round(w),104,57)+wax(22,8,w-44,88,5)+`<div style="position:absolute;left:${em(62)};top:2.6em">${word(t,52)}</div>`;$('save').style.cssText=`left:0;top:0;width:${em(w)};height:10.4em`;X0=w+44}
@@ -1091,7 +1115,7 @@ function toastTicket(i){const n=count(),t=[ 'A fish','A butterfly','The moon','A
  el.innerHTML=sheet_(680,130,'M16 0H664L680 16V47A18 18 0 0 0 680 83V114L664 130H16L0 114V83A18 18 0 0 0 0 47V16Z','',{sd:81,shade:.45})+stick(i,74,64,98,-5)+wordAt(n+'/8',138,sub?16:22,30,TEAL)+wordAt(t,138,sub?54:64,h)+(sub?`<div class="sub" style="left:${em(138)};top:${em(97)};font-size:1em"><span class="sub">${sub}</span></div>`:'')+post(520,30,138,-10);
  el.hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.hidden=true,2900);hudAt=time}
 function say(t,s=2){const el=$('toast');el.className='p note';el.dataset.say=t;el.setAttribute('aria-label',t);el.innerHTML=sheet_(260,70,'M6 8Q130 0 253 6Q259 35 252 63Q130 70 8 65Q1 35 6 8Z','',{amp:3,sd:83,shade:.4})+`<div style="left:0;width:100%;top:1.7em;text-align:center"><span style="font-size:2.5em;font-weight:bold">${t}</span></div>`;el.hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.hidden=true,s*1000)}
-function soundLook(){$('mute').classList.toggle('off',muted);for(const id of ['mute','sound']){$(id).setAttribute('aria-pressed',!muted);$(id).setAttribute('aria-label',muted?'Sound off':'Sound on')}$('sound').textContent=muted?'Off':'On'}
+function soundLook(){$('sound').setAttribute('aria-pressed',!muted);$('sound').textContent=muted?'Off':'On'}
 function setText(){ticketMenu();smallPapers();dreamBook();soundLook()}
 // ---- buu thiep: chup mot khung canh meo luc man con che, ve tat ca len canvas nen anh tai ve giong het tren man hinh
 let cardJob=null,cardPix=null,cardBeat=0;
@@ -1140,7 +1164,7 @@ function wayOn(){
  const c=last%L2;return {to:[(c%601-300)*.08,((c/601|0)-300)*.08],far}}
 const cue={s:'',t:9,out:0,rot:0,key:'W',dir:'',tick:0,way:null};
 function firstFish(){return play&&!film&&!found[0]&&ready<0}
-const TEXT={walk:'Follow the golden arrows',turn:'Turn back to the golden arrows',back:'This way back to the golden arrows',ring:'Step inside the gold ring',near:'Almost there. Step to the center dot',step:'Almost there. Take one small step',look:'Stay here. Move the mouse to line up the fish.'};
+const TEXT=vi?{walk:'Đi theo mũi tên vàng',turn:'Quay về phía mũi tên vàng',back:'Trở lại đường mũi tên',ring:'Bước vào vòng vàng',near:'Đi đến chấm giữa vòng',step:'Tiến thêm một bước nhỏ',look:'Rê chuột để ghép các mảnh màu'}:{walk:'Follow the golden arrows',turn:'Turn back to the golden arrows',back:'This way back to the golden arrows',ring:'Step inside the gold ring',near:'Almost there. Step to the center dot',step:'Almost there. Take one small step',look:'Move the mouse to align the pieces'};
 const keysArt=`<div style="left:0;top:0;width:19em;height:9.2em">${[['W',4.6,0],['A',0,4.7],['S',4.6,4.7],['D',9.2,4.7]].map(([k,x,y])=>`<div class="key" data-k="${k}" style="position:absolute;left:${(x+2.4)/2.2}em;top:${y/2.2}em">${k}</div>`).join('')}</div>`;
 const stickArt=`<svg style="left:3.6em;top:-1em;width:11.2em;height:11.2em;overflow:visible" viewBox="0 0 112 112"><circle cx="56" cy="56" r="53" fill="#fff6e4" stroke="${INK}" stroke-width="3.4"/><circle cx="56" cy="56" r="17" fill="${WAX}" stroke="${INK}" stroke-width="3.4"/>${[['W',0],['D',90],['S',180],['A',270]].map(([k,r])=>`<path class="key" data-k="${k}" transform-origin="56 56" style="transform:rotate(${r}deg)" d="M56 9L70 28H42Z" stroke="${INK}" stroke-width="3.4" stroke-linejoin="round"/>`).join('')}</svg>`;
 const turnArt=`<svg style="left:0;top:0;width:19em;height:9.2em;overflow:visible" viewBox="0 0 190 92"><g class="pc" transform="translate(48 0)">${mouseArt()}</g><g class="tc" transform="translate(48 0)">${tapArt}</g><g id="nudge">${ARROW()}</g></svg>`,needleArt=`<svg style="left:4.4em;top:-.4em;width:10em;height:10em;overflow:visible" viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="#fff6e4" stroke="${INK}" stroke-width="3.4"/><g id="needle"><g transform="rotate(-90)">${ARROW()}</g></g></svg>`;
@@ -1156,7 +1180,7 @@ function guide_(dt,n=0){
  else if(flat&&c.way.far<(s==='ring'||s==='near'||s==='look'?2.5:1.9)&&d<2.3)s=d<(s==='near'?.42:.32)?'near':'ring';
  else if(c.off>(s==='back'?1.0:1.6))s='back';
  else s=A>(s==='turn'?.75:1.25)?'turn':'walk';
- if(s!==c.s&&(c.t>.4||s==='look'||!c.s)){c.s=s;c.t=0;c.dir='';$('cueArt').innerHTML=s==='walk'||s==='ring'||s==='near'?touch?stickArt:keysArt:s==='back'?needleArt:turnArt;$('direction').innerHTML=(s==='look'?'<i>You found the right spot!</i>':'')+`<b>${s==='look'&&touch?'Stay here. Drag to line up the fish.':TEXT[n?'step':s]}</b>`;$('direction').dataset.state=s;const e=$('fishHint').querySelector('.state');e.style.animation='none';e.offsetWidth;e.style.animation='in .22s';c.fresh=true;if(s==='look')snd?.click()}
+ if(s!==c.s&&(c.t>.4||s==='look'||!c.s)){c.s=s;c.t=0;c.dir='';$('cueArt').innerHTML=s==='walk'||s==='ring'||s==='near'?touch?stickArt:keysArt:s==='back'?needleArt:turnArt;$('direction').innerHTML=(s==='look'?(vi?'<i>Đúng chỗ rồi!</i>':'<i>You found the right spot!</i>'):'')+`<b>${s==='look'&&touch?(vi?'Vuốt để ghép các mảnh màu':'Drag to align the pieces'):TEXT[n?'step':s]}</b>`;$('direction').dataset.state=s;const e=$('fishHint').querySelector('.state');e.style.animation='none';e.offsetWidth;e.style.animation='in .22s';c.fresh=true;if(s==='look')snd?.click()}
  s=c.s;
  if(s==='ring'||s==='near'){const f=d*Math.cos(ang),r=d*Math.sin(ang),F=Math.abs(f),R=Math.abs(r),was=c.key==='W'||c.key==='S',fwd=was?F>.05&&F*1.5>R:F>R*1.5||R<.05,k=fwd?(f>0?'W':'S'):(r>0?'D':'A');if(k!==c.key||c.fresh){c.key=k;for(const e of $('cueArt').querySelectorAll('.key'))e.classList.toggle('hot',e.dataset.k===k)}}
  if(s==='back'){c.rot=ang;const v='rotate('+ang.toFixed(2)+'rad)';if($('needle').style.transform!==v){$('needle').style.transform='translate(50px,50px) '+v}}
@@ -1241,7 +1265,7 @@ function bind(){
  $('cont').onclick=()=>begin();$('hall').onclick=()=>{pose([0,0,-10.2],0,.16);begin()};$('restart').onclick=()=>{forget();home();mission()};$('quit').onclick=e=>{e.stopPropagation();titleScreen()};$('stay').onclick=()=>$('hall').onclick();$('again').onclick=()=>$('restart').onclick(); document.onpointerlockchange=()=>{locked_=performance.now();if(document.pointerLockElement!==canvas&&play&&!(film?.end&&won))pause()};
  document.onmousemove=e=>{if(play&&!film&&(document.pointerLockElement===canvas||e.buttons&1))rotate(e.movementX,e.movementY)};
  document.onkeydown=e=>{if(e.target.id==='visitor'){if(e.code==='Enter'||e.code==='Escape')e.target.blur();return}if(e.code==='KeyM'){if(!e.repeat&&!e.ctrlKey&&!e.metaKey){setMuted(!muted);say(muted?'Sound off':'Sound on',1.4)}return}if(!play){if(e.code==='Escape'&&!$('comfort').hidden)panel(false);return}if(e.code==='Space'){e.preventDefault();if(!e.repeat){if(film)skip();else want=.14}return}keys[e.code]=1;if(e.code==='Escape'){document.exitPointerLock();pause()}if(e.code==='KeyR'&&!film)pose(...START)};
- $('mute').onclick=e=>{e.stopPropagation();setMuted(!muted)};setMuted(muted);
+ setMuted(muted);
  $('calm').onclick=()=>setCalm(!calm);$('still').onclick=()=>tune('still',!comfort.still);$('dot').onclick=()=>tune('dot',!comfort.dot);$('c_mouse').oninput=e=>tune('mouse',e.target.value/100*EASY.mouse);$('c_speed').oninput=e=>tune('speed',+e.target.value);$('c_fov').oninput=e=>tune('fov',+e.target.value);
  $('defaults').onclick=()=>{Object.assign(comfort,EASY);tune()};$('done').onclick=()=>panel(false);$('tune').onclick=e=>{e.stopPropagation();panel(true)};$('comfort').onclick=e=>e.stopPropagation();tune(null,0,false);
  document.onkeyup=e=>keys[e.code]=0;canvas.onclick=()=>{if(performance.now()-tapped>700)wake()};touchHands();canvas.oncontextmenu=e=>e.preventDefault();
